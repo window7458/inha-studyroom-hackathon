@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Real-time Seat Status</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.min.js"></script>
+</head>
+<body>
+    <div>
+        <button onclick="updateStatus('on')">On</button>
+        <button onclick="updateStatus('off')">Off</button>
+    </div>
+    <div id="status"></div>
+
+    <script>
+        var socket = io();
+
+        function updateStatus(status) {
+            var username = 'your_username';  // 사용자 이름을 동적으로 설정
+            socket.emit('update_status', {username: username, status: status});
+        }
+
+        socket.on('status_update', function(data) {
+            var statusDiv = document.getElementById('status');
+            statusDiv.innerHTML += `<p>${data.username} is ${data.status}</p>`;
+        });
+    </script>
+</body>
+</html>

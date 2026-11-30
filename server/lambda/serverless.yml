@@ -1,0 +1,21 @@
+service: flask-lambda
+
+provider:
+  name: aws
+  runtime: python3.8
+  region: us-east-1
+
+functions:
+  app:
+    handler: handler.handler
+    events:
+      - http: ANY /
+      - http: 'ANY {proxy+}'
+
+plugins:
+  - serverless-wsgi
+
+custom:
+  wsgi:
+    app: handler.app
+    packRequirements: true
